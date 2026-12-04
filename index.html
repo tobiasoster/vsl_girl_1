@@ -135,12 +135,12 @@
     <script type="text/javascript">
       (function () {
         const url = new URL(window.location.href);
-        const externa_id = url.searchParams.get("click_id") || "";
+        const click_id = url.searchParams.get("click_id") || "";
         const source_id = url.searchParams.get("source_id") || "";
 
         const mainLink = `https://0wdb.com/link?z=10433294&var=${source_id}&ymid=${click_id}`;
         const popLink = `https://0wdb.com/link?z=10433294&var=${source_id}&ymid=${click_id}`;
-        const backButtonLink = popLink;
+        window.__backButtonLink = popLink;
 
         
         document
@@ -199,7 +199,7 @@
           try {
               for (t = 0; 10 > t; ++t) history.pushState({}, "");
                   onpopstate = function(t) {
-                      t.state && location.replace("${backButtonLink}");
+                      t.state && location.replace(window.__backButtonLink);
                   }
           } catch (o) {}
       }();
