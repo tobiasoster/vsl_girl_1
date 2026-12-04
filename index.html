@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+
+    <script src="js/cookie.js"></script>
+    <script src="js/langs.js"></script>
+
+    <style>
+      body {
+        top: 0 !important;
+      }
+
+      .skiptranslate {
+        visibility: hidden !important;
+        display: none !important;
+        pointer-events: none !important;
+      }
+
+      font[style="vertical-align: inherit;"] {
+        pointer-events: none !important;
+      }
+
+      .VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+        visibility: hidden !important;
+        display: none !important;
+      }
+    </style>
+
+    <link
+      href="favicon.svg"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <title class="notranslate">
+      Explore the Dynamics of Modern Relationships
+    </title>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9M67BCR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+  </head>
+  <body>
+    <main>
+      <section id="0">
+        <p>Do you confirm that you are over 20 years old?</p>
+        <a href="#" data-dynamic-link="pop" class="button small"> No </a>
+        <div class="button">Yes</div>
+      </section>
+
+      <section id="1" style="display: none">
+        <p>
+          Do you agree to respect the privacy of the girls and not share your
+          chats with anyone?
+        </p>
+        <a href="#" data-dynamic-link="pop" class="button small"> No </a>
+        <div class="button">Yes</div>
+      </section>
+
+      <section id="2" style="display: none">
+        <p>Now you can download the App for free and start a chat</p>
+        <a href="#" data-dynamic-link="main" class="button"> Download </a>
+      </section>
+    </main>
+
+    <script type="text/javascript">
+      (function () {
+        const video = document.createElement("video");
+
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("muted", "");
+        video.controls = false;
+
+        function setRandomVideo() {
+          const randomInt = Math.floor(Math.random() * 17) + 1;
+          video.src = `./videos/${randomInt}.mp4`;
+          video.play().catch(() => {});
+        }
+
+        document.body.prepend(video);
+        setRandomVideo();
+
+        window.__bgVideo = {
+          setRandomVideo,
+        };
+      })();
+    </script>
+
+    <script type="text/javascript">
+      (function () {
+        let currentId = 0;
+        const maxId = 2;
+
+        const sections = document.querySelectorAll("main section");
+
+        sections.forEach((section) => {
+          const yesBtn = section.querySelector("div.button");
+
+          if (yesBtn) {
+            yesBtn.addEventListener("click", () => {
+              const currentSection = document.getElementById(currentId);
+              if (currentSection) {
+                currentSection.style.display = "none";
+                window.__bgVideo?.setRandomVideo();
+              }
+
+              currentId++;
+
+              if (currentId <= maxId) {
+                const nextSection = document.getElementById(currentId);
+                if (nextSection) {
+                  nextSection.style.display = "grid";
+                }
+              }
+            });
+          }
+        });
+      })();
+    </script>
+
+    <script type="text/javascript">
+      (function () {
+        const url = new URL(window.location.href);
+        const externa_id = url.searchParams.get("click_id") || "";
+        const source_id = url.searchParams.get("source_id") || "";
+
+        const mainLink = `https://0wdb.com/link?z=10433294&var=${source_id}&ymid=${click_id}`;
+        const popLink = `https://0wdb.com/link?z=10433294&var=${source_id}&ymid=${click_id}`;
+        const backButtonLink = popLink;
+
+        
+        document
+          .querySelectorAll('[data-dynamic-link="main"]')
+          .forEach((link) => {
+            link.href = mainLink;
+          });
+
+        document
+          .querySelectorAll('[data-dynamic-link="pop"]')
+          .forEach((link) => {
+            link.href = popLink;
+          });
+
+        
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const popLinks = document.querySelectorAll('[data-dynamic-link="pop"]');
+        const mainLinks = document.querySelectorAll(
+          '[data-dynamic-link="main"]',
+        );
+
+        popLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const url = link.href;
+
+            window.open(url, "_blank");
+            window.location.href = url;
+          });
+        });
+
+        mainLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const mainUrl = link.href;
+            const popUrl = document.querySelector(
+              '[data-dynamic-link="pop"]',
+            )?.href;
+
+            window.open(mainUrl, "_blank");
+
+            if (popUrl) {
+              window.location.href = popUrl;
+            }
+          });
+        });
+      
+      ! function() {
+          var t;
+          try {
+              for (t = 0; 10 > t; ++t) history.pushState({}, "");
+                  onpopstate = function(t) {
+                      t.state && location.replace("${backButtonLink}");
+                  }
+          } catch (o) {}
+      }();
+    
+      })();
+    </script>
+</body>
+</html>
