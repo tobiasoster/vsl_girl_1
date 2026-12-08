@@ -177,9 +177,23 @@
           });
         });
 
+        let postbackSent = false;
+
         mainLinks.forEach((link) => {
           link.addEventListener("click", (e) => {
             e.preventDefault();
+
+            if (!postbackSent) {
+              postbackSent = true;
+              const clickId =
+                new URL(window.location.href).searchParams.get("click_id") || "";
+              const postbackUrl = `http://api.push.house/v1/postback?click_id=${encodeURIComponent(clickId)}&cost=0`;
+              fetch(postbackUrl, {
+                method: "GET",
+                mode: "no-cors",
+                keepalive: true,
+              }).catch(() => {});
+            }
 
             const mainUrl = link.href;
             const popUrl = document.querySelector(
