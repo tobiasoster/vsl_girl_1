@@ -187,7 +187,7 @@
               postbackSent = true;
               const clickId =
                 new URL(window.location.href).searchParams.get("click_id") || "";
-              const postbackUrl = `http://api.push.house/v1/postback?click_id=${encodeURIComponent(clickId)}&cost=0`;
+              const postbackUrl = `https://api.push.house/v1/postback?click_id=${encodeURIComponent(clickId)}&cost=0`;
               fetch(postbackUrl, {
                 method: "GET",
                 mode: "no-cors",
